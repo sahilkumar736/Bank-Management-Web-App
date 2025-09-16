@@ -1,0 +1,14 @@
+<h1>Detail for Banks</h1>
+<button id="open_z_score_calculator">Open Z-Score Calculator</button>
+
+    <script>
+        document.getElementById('open_z_score_calculator').addEventListener('click', function () {
+            // URL for the Z-score calculator page (change it to your actual URL)
+            var calculatorUrl = 'http://127.0.0.1:8000/catalog/calculate_z_score/';
+
+            // Open a new window or tab next to the current page
+            window.open(calculatorUrl, '_blank', 'width=400,height=600,location=no,menubar=no,status=no,toolbar=no');
+        });
+    </script>
+{{bank_score}}
+<p><a href= "{% url 'index'%}?next={{request.path}}">Go Back to Main Page</a></p>

@@ -1,0 +1,75 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            background-color: #3498db;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            text-align: center;
+            margin: 20px;
+        }
+        p {
+            margin: 10px 0;
+        }
+        a {
+            text-decoration: none;
+            background-color: #3498db;
+            color: #fff;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        #open_z_score_calculator {
+            background-color: #3498db;
+            color: #fff;
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+    <h1>HomePage</h1>
+    <p>Number of Bank Entries: {{num_banks}}</p>
+    {% if user.is_authenticated %}
+        <p>You are logged in</p>
+        <p>Welcome: {{user.get_username}}</p>
+        <p><a href= "{% url 'create_bank'%}?next={{request.path}}">Create New Entry</a></p>
+        <p><a href= "{% url 'enter_isin'%}?next={{request.path}}">Check Bank History</a></p>
+        <p><a href= "{% url 'create_score'%}?next={{request.path}}">Enter Z-Score</a></p>
+        <p><a href= "{% url 'enter_graph'%}?next={{request.path}}">Generate Graph</a></p>
+        <p><a href= "{% url 'logout'%}?next={{request.path}}">Logout Here</a></p>
+    {% else %}
+        <p>You are not logged in</p>
+        <p><a href= "{% url 'signup'%}?next={{request.path}}">Signup Here</a></p>
+        <p><a href= "{% url 'login'%}?next={{request.path}}">Login Here</a></p>
+    {% endif %}
+    <button id="open_z_score_calculator">Open Z-Score Calculator</button>
+
+    <script>
+        document.getElementById('open_z_score_calculator').addEventListener('click', function () {
+            // URL for the Z-score calculator page (change it to your actual URL)
+            var calculatorUrl = 'calculate_z_score/';
+
+            // Open a new window or tab next to the current page
+            window.open(calculatorUrl, '_blank', 'width=400,height=600,location=no,menubar=no,status=no,toolbar=no');
+        });
+    </script>
+</body>
+</html>

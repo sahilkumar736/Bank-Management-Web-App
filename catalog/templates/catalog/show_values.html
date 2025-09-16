@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bank History Tracker</title>
+</head>
+<body>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+    
+        th, td {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+        }
+    
+        th {
+            background-color: #f2f2f2;
+        }
+    
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    
+        tr:nth-child(odd) {
+            background-color: #ffffff;
+        }
+    
+        /* Add more styling as needed */
+    </style>
+    <h1>Bank History</h1>
+    <button id="open_z_score_calculator">Open Z-Score Calculator</button>
+
+    <script>
+        document.getElementById('open_z_score_calculator').addEventListener('click', function () {
+            // URL for the Z-score calculator page (change it to your actual URL)
+            var calculatorUrl = 'http://127.0.0.1:8000/catalog/calculate_z_score/';
+
+            // Open a new window or tab next to the current page
+            window.open(calculatorUrl, '_blank', 'width=400,height=600,location=no,menubar=no,status=no,toolbar=no');
+        });
+    </script>
+    {% if show_val %}
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>ISIN</th>
+            <th>Year</th>
+            <th>Equity Share Capital</th>
+            <th>TOTAL SHARE CAPITAL</th>
+            <th>Revaluation Reserve</th>
+            <th>Reserves and Surplus</th>
+            <th>Total Reserves and Surplus</th>
+            <th>TOTAL SHAREHOLDERS FUNDS</th>
+            <th>Deposits</th>
+            <th>Borrowings</th>
+            <th>Other Liabilities and Provisions</th>
+            <th>TOTAL CAPITAL AND LIABILITIES</th>
+            <th>Cash and Balances with Reserve Bank of India</th>
+            <th>Balances with Banks Money at Call and Short Notice</th>
+            <th>Investments</th>
+            <th>Advances</th>
+            <th>Fixed Assets</th>
+            <th>Other Assets</th>
+            <th>Suspense Account</th>
+            <th>TOTAL ASSETS</th>
+            <th>Number of Branches</th>
+            <th>Number of Employees</th>
+            <th>Capital Adequacy Ratios</th>
+            <th>Tier 1</th>
+            <th>Tier 2</th>
+            <th>Gross NPA</th>
+            <th>Net NPA</th>
+            <th>Net Profit Or Loss for The Year</th>
+            <th>Total Income</th>
+            <th>Total Operating Expenses</th>
+        </tr>
+        {% for bank in show_val %}
+            <tr>
+                <td>{{ bank.name }}</td>
+                <td>{{ bank.isin }}</td>
+                <td>{{ bank.year }}</td>
+                <td>{{ bank.Equity_Share_Capital }}</td>
+                <td>{{ bank.TOTAL_SHARE_CAPITAL }}</td>
+                <td>{{ bank.Revaluation_Reserve }}</td>
+                <td>{{ bank.Reserves_and_Surplus }}</td>
+                <td>{{ bank.Total_Reserves_and_Surplus }}</td>
+                <td>{{ bank.TOTAL_SHAREHOLDERS_FUNDS }}</td>
+                <td>{{ bank.Deposits }}</td>
+                <td>{{ bank.Borrowings }}</td>
+                <td>{{ bank.Other_Liabilities_and_Provisions }}</td>
+                <td>{{ bank.TOTAL_CAPITAL_AND_LIABILITIES }}</td>
+                <td>{{ bank.Cash_and_Balances_with_Reserve_Bank_of_India }}</td>
+                <td>{{ bank.Balances_with_Banks_Money_at_Call_and_Short_Notice }}</td>
+                <td>{{ bank.Investments }}</td>
+                <td>{{ bank.Advances }}</td>
+                <td>{{ bank.Fixed_Assets }}</td>
+                <td>{{ bank.Other_Assets }}</td>
+                <td>{{ bank.Suspense_Account }}</td>
+                <td>{{ bank.TOTAL_ASSETS }}</td>
+                <td>{{ bank.Number_of_Branches }}</td>
+                <td>{{ bank.Number_of_Employees }}</td>
+                <td>{{ bank.Capital_Adequacy_Ratios }}</td>
+                <td>{{ bank.Tier_1 }}</td>
+                <td>{{ bank.Tier_2 }}</td>
+                <td>{{ bank.Gross_NPA }}</td>
+                <td>{{ bank.Net_NPA }}</td>
+                <td>{{ bank.Net_Profit_Or_Loss_for_The_Year }}</td>
+                <td>{{ bank.Total_Income }}</td>
+                <td>{{ bank.Total_Operating_Expenses }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>No bank instances found with the provided ISIN.</p>
+    {% endif%}
+    <p><a href= "{% url 'index'%}?next={{request.path}}">Go Back to Main Page</a></p>
+</body>
+</html>

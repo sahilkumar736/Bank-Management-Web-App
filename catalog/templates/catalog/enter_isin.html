@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enter ISIN</title>
+</head>
+<body>
+    <h1>Enter ISIN</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="isin">ISIN:</label>
+        <input type="text" id="isin" name="isin">
+        <br>
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html>
